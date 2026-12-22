@@ -1,0 +1,257 @@
+services:
+  # ---------- 6 bases de données (une par service) ----------
+  postgres-booking:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: booking
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d booking"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - booking_data:/var/lib/postgresql/data
+
+  postgres-catalog:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: catalog
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d catalog"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - catalog_data:/var/lib/postgresql/data
+
+  postgres-payment:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: payment
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d payment"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - payment_data:/var/lib/postgresql/data
+
+  postgres-ticketing:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: ticketing
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d ticketing"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - ticketing_data:/var/lib/postgresql/data
+
+  postgres-notification:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: notification
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d notification"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5437:5432"
+    volumes:
+      - notification_data:/var/lib/postgresql/data
+
+  postgres-analytics:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: analytics
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d analytics"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - analytics_data:/var/lib/postgresql/data
+
+  postgres-auth:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventhub
+      POSTGRES_PASSWORD: eventhub
+      POSTGRES_DB: auth
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventhub -d auth"]
+      interval: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - auth_data:/var/lib/postgresql/data
+
+  # ---------- Broker ----------
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: eventhub
+      RABBITMQ_DEFAULT_PASS: eventhub
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      retries: 30
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+
+  # ---------- Observabilité ----------
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:4317:4317"
+
+  # ---------- Application ----------
+  catalog:
+    build: ./services/catalog
+    restart: on-failure
+    command: ["sh", "-c", "npm run migrate && npm run seed && npm start"]
+    environment:
+      PORT: 3003
+      CATALOG_DB_URL: postgresql://eventhub:eventhub@postgres-catalog:5432/catalog
+      SEED_FILE: /seed/events.json
+    ports:
+      - "127.0.0.1:3003:3003"
+    volumes:
+      - ./frontend/src/data:/seed:ro
+    depends_on:
+      postgres-catalog: { condition: service_healthy }
+
+  payment:
+    build: ./services/payment
+    restart: on-failure
+    command: ["sh", "-c", "npm run migrate && npm start"]
+    environment:
+      PORT: 3002
+      PAYMENT_DB_URL: postgresql://eventhub:eventhub@postgres-payment:5432/payment
+      PAYMENT_MODE: ${PAYMENT_MODE:-always_approve}
+    ports:
+      - "127.0.0.1:3002:3002"
+    depends_on:
+      postgres-payment: { condition: service_healthy }
+
+  booking:
+    build: ./services/booking
+    restart: on-failure
+    command: ["sh", "-c", "npm start"]
+    environment:
+      PORT: 3001
+      BOOKING_DB_URL: postgresql://eventhub:eventhub@postgres-booking:5432/booking
+      RABBITMQ_URL: amqp://eventhub:eventhub@rabbitmq:5672
+      CATALOG_URL: http://catalog:3003
+      PAYMENT_URL: http://payment:3002
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      postgres-booking: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  ticketing:
+    build: ./services/ticketing
+    restart: on-failure
+    command: ["sh", "-c", "npm start"]
+    environment:
+      PORT: 3004
+      TICKETING_DB_URL: postgresql://eventhub:eventhub@postgres-ticketing:5432/ticketing
+      RABBITMQ_URL: amqp://eventhub:eventhub@rabbitmq:5672
+      CATALOG_URL: http://catalog:3003
+    ports:
+      - "127.0.0.1:3004:3004"
+    depends_on:
+      postgres-ticketing: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  notification:
+    build: ./services/notification
+    restart: on-failure
+    command: ["sh", "-c", "npm start"]
+    environment:
+      PORT: 3005
+      NOTIFICATION_DB_URL: postgresql://eventhub:eventhub@postgres-notification:5432/notification
+      RABBITMQ_URL: amqp://eventhub:eventhub@rabbitmq:5672
+    ports:
+      - "127.0.0.1:3005:3005"
+    depends_on:
+      postgres-notification: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  analytics:
+    build: ./services/analytics
+    restart: on-failure
+    command: ["sh", "-c", "npm start"]
+    environment:
+      PORT: 3006
+      ANALYTICS_DB_URL: postgresql://eventhub:eventhub@postgres-analytics:5432/analytics
+      RABBITMQ_URL: amqp://eventhub:eventhub@rabbitmq:5672
+      CATALOG_URL: http://catalog:3003
+    ports:
+      - "127.0.0.1:3006:3006"
+    depends_on:
+      postgres-analytics: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  gateway:
+    build: ./gateway
+    restart: on-failure
+    environment:
+      PORT: 8081
+      AUTH_DB_URL: postgresql://eventhub:eventhub@postgres-auth:5432/auth
+      JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CATALOG_URL: http://catalog:3003
+      BOOKING_URL: http://booking:3001
+      TICKETING_URL: http://ticketing:3004
+      ANALYTICS_URL: http://analytics:3006
+      NOTIFICATION_URL: http://notification:3005
+    ports:
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      postgres-auth: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    restart: on-failure
+    environment:
+      GATEWAY_URL: http://gateway:8081
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      gateway: { condition: service_started }
+
+volumes:
+  auth_data:
+  booking_data:
+  catalog_data:
+  payment_data:
+  ticketing_data:
+  notification_data:
+  analytics_data:

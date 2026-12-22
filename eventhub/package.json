@@ -1,0 +1,9 @@
+{
+  "name": "eventhub",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "verify": "node scripts/verify-all.js",
+    "start:local": "node scripts/start-local.js"
+  }
+}

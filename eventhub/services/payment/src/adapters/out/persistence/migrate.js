@@ -1,0 +1,47 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { Pool } = require("pg");
+
+async function runMigrations(pool) {
+  const directory = path.join(__dirname, "migrations");
+  const files = fs
+    .readdirSync(directory)
+    .filter((file) => file.endsWith(".sql"))
+    .sort();
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+    for (const file of files) {
+      await client.query(fs.readFileSync(path.join(directory, file), "utf8"));
+    }
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+
+  console.log("Migrations applied");
+}
+
+async function main() {
+  const pool = new Pool({ connectionString: process.env.PAYMENT_DB_URL });
+  try {
+    await runMigrations(pool);
+  } finally {
+    await pool.end();
+  }
+}
+
+if (require.main === module) {
+  main()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error);
+      process.exit(1);
+    });
+}
+
+module.exports = { runMigrations };

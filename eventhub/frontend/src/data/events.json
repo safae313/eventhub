@@ -1,0 +1,276 @@
+{
+  "landingImage": "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=2200&q=90",
+  "landingSecondaryImage": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=900&q=85",
+  "events": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "title": "Waves of Modernity",
+      "category": "Sculpture",
+      "city": "New York",
+      "date": "2026-06-01",
+      "description": "A striking journey through movement, material, and modern form.",
+      "price": 20.5,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=2200&q=90",
+      "ticketTypes": [
+        {
+          "id": "22222222-2222-2222-2222-222222222222",
+          "eventId": "11111111-1111-1111-1111-111111111111",
+          "name": "Adult",
+          "priceAmount": 20.5,
+          "price": 20.5,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "33333333-3333-3333-3333-333333333333",
+          "eventId": "11111111-1111-1111-1111-111111111111",
+          "name": "Child",
+          "priceAmount": 16.4,
+          "price": 16.4,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "44444444-4444-4444-4444-444444444444",
+          "eventId": "11111111-1111-1111-1111-111111111111",
+          "name": "VIP",
+          "priceAmount": 30.75,
+          "price": 30.75,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    },
+    {
+      "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "title": "The Abstract Condition",
+      "category": "Contemporary",
+      "city": "Paris",
+      "date": "2026-07-12",
+      "description": "Color, gesture, and unexpected perspectives from a new generation.",
+      "price": 23.5,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=85",
+      "ticketTypes": [
+        {
+          "id": "20000000-0000-4000-8000-000000000004",
+          "eventId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "name": "Adult",
+          "priceAmount": 23.5,
+          "price": 23.5,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000005",
+          "eventId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "name": "Child",
+          "priceAmount": 18.8,
+          "price": 18.8,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000006",
+          "eventId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+          "name": "VIP",
+          "priceAmount": 35.25,
+          "price": 35.25,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    },
+    {
+      "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "title": "Whispering Textures",
+      "category": "Photography",
+      "city": "Berlin",
+      "date": "2026-08-03",
+      "description": "Intimate photographs that make the everyday feel extraordinary.",
+      "price": 18,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1200&q=85",
+      "ticketTypes": [
+        {
+          "id": "20000000-0000-4000-8000-000000000007",
+          "eventId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "name": "Adult",
+          "priceAmount": 18,
+          "price": 18,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000008",
+          "eventId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "name": "Child",
+          "priceAmount": 14.4,
+          "price": 14.4,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000009",
+          "eventId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+          "name": "VIP",
+          "priceAmount": 27,
+          "price": 27,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    },
+    {
+      "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "title": "Light & Form",
+      "category": "Sculpture",
+      "city": "London",
+      "date": "2026-08-21",
+      "description": "Sculptural works that transform light into something you can feel.",
+      "price": 25,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1554188248-986adbb73be4?auto=format&fit=crop&w=1200&q=85",
+      "ticketTypes": [
+        {
+          "id": "20000000-0000-4000-8000-000000000010",
+          "eventId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "name": "Adult",
+          "priceAmount": 25,
+          "price": 25,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000011",
+          "eventId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "name": "Child",
+          "priceAmount": 20,
+          "price": 20,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000012",
+          "eventId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+          "name": "VIP",
+          "priceAmount": 37.5,
+          "price": 37.5,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    },
+    {
+      "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      "title": "The Human Lens",
+      "category": "Contemporary",
+      "city": "Madrid",
+      "date": "2026-09-10",
+      "description": "Portraits and stories about the ways we see one another.",
+      "price": 21,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=85",
+      "ticketTypes": [
+        {
+          "id": "20000000-0000-4000-8000-000000000013",
+          "eventId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "name": "Adult",
+          "priceAmount": 21,
+          "price": 21,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000014",
+          "eventId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "name": "Child",
+          "priceAmount": 16.8,
+          "price": 16.8,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000015",
+          "eventId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "name": "VIP",
+          "priceAmount": 31.5,
+          "price": 31.5,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    },
+    {
+      "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+      "title": "Future Feast",
+      "category": "Concert",
+      "city": "Tokyo",
+      "date": "2026-10-04",
+      "description": "An electric night of sound, light, and forward-looking art.",
+      "price": 30,
+      "currency": "USD",
+      "status": "PUBLISHED",
+      "capacity": 100,
+      "image": "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85",
+      "ticketTypes": [
+        {
+          "id": "20000000-0000-4000-8000-000000000016",
+          "eventId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "name": "Adult",
+          "priceAmount": 30,
+          "price": 30,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000017",
+          "eventId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "name": "Child",
+          "priceAmount": 24,
+          "price": 24,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000018",
+          "eventId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+          "name": "VIP",
+          "priceAmount": 45,
+          "price": 45,
+          "currency": "USD",
+          "capacity": 100,
+          "sold": 0
+        }
+      ]
+    }
+  ]
+}

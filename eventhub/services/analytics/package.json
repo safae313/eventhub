@@ -1,0 +1,21 @@
+{
+  "name": "analytics-service",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "test": "jest --runInBand",
+    "start": "node src/main.js",
+    "dev": "node --watch src/main.js",
+    "migrate": "node src/adapters/out/persistence/migrate.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.8",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
